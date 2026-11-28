@@ -141,6 +141,7 @@ const P=ls.get('ew.prefs',{});
 const S={words:ls.get('ew.words',[]),log:ls.get('ew.log',[]),tab:'',set:P.set||'due',mode:P.mode||'cards',dir:P.dir||'en',accent:'uk',draft:ls.get('ew.draft',[]),lesson:'',src:'',sess:null,busy:false,q:''};
 S.tab=S.words.length?'review':'add';
 let curAudio=null,realU=null;const STANDALONE=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+if(!ls.get('ew.ipa2',false)){let ch=false;S.words.forEach(w=>{if(w.ipa){const n=ipaFix(w.ipa);if(n!==w.ipa){w.ipa=n;ch=true}}});if(ch)ls.set('ew.words',S.words);ls.set('ew.ipa2',true)}
 const savePrefs=()=>ls.set('ew.prefs',{set:S.set,mode:S.mode,dir:S.dir,accent:S.accent});
 const saveLocal=()=>{try{localStorage.setItem('ew.words',JSON.stringify(S.words))}catch(e){toast('Не удалось сохранить — память браузера заполнена')}};
 function putWord(w){const i=S.words.findIndex(x=>x.id===w.id);if(i<0)S.words.push(w);else S.words[i]=w;saveLocal()}
@@ -178,6 +179,10 @@ async function fillAudio(){if(!navigator.onLine)return;const todo=S.words.filter
 function lessons(){const m=new Map();S.words.forEach(w=>{const o=m.get(w.lesson)||{n:0,t:0};o.n++;o.t=Math.max(o.t,w.created||0);m.set(w.lesson,o)});return [...m].sort((a,b)=>b[1].t-a[1].t).map(([l,o])=>[l,o.n])}
 function pick(set){const e=endToday();if(set==='due')return S.words.filter(w=>(w.due||0)<=e);if(set==='hard')return S.words.filter(w=>(w.bad||0)>0&&(w.box||0)<=1);if(set==='all')return S.words.slice();return S.words.filter(w=>w.lesson===set.slice(2))}
 
+function ipaFix(t){t=String(t||'').trim().replace(/^[\[\/|]+|[\]\/|]+$/g,'');if(!t)return '';
+ t=t.replace(/[.‿]/g,'').replace(/ɹ/g,'r').replace(/ɡ/g,'g').replace(/ɫ/g,'l').replace(/ɛ/g,'e').replace(/ɐ/g,'ʌ').replace(/ɜ(?!ː)/g,'ɜː').replace(/ː+/g,'ː').replace(/'/g,'ˈ');
+ t=t.split(' ').map(wd=>{const i=wd.indexOf('ˈ');return i<0?wd:wd.slice(0,i+1)+wd.slice(i+1).replace(/ˌ/g,'')}).join(' ');
+ return '['+t+']'}
 const POS={noun:'сущ.',verb:'гл.',adjective:'прил.',adverb:'нар.',preposition:'предл.',conjunction:'союз',pronoun:'мест.',interjection:'межд.',determiner:'опр.',exclamation:'межд.'};
 const clean=t=>String(t||'').trim().replace(/^[\/\[]+|[\/\]]+$/g,'').trim();
 async function dict(word){
@@ -197,8 +202,7 @@ async function lookupOne(en,needRu){
  if((!r||!r.ipa)&&/\s/.test(base)){const parts=base.split(/\s+/);const rs=await Promise.all(parts.map(dict));
   if(rs.some(x=>x&&x.ipa))r={ipa:rs.map((x,i)=>x&&x.ipa?x.ipa:parts[i]).join(' '),audio:'',pos:'фраза',joined:true}}
  const ru=needRu?await translate(en.trim()):'';
- const ipaFix=t=>{t=t.replace(/ɹ/g,'r');return S.accent==='uk'?t.replace(/ɛ/g,'e'):t};
- return {ipa:r&&r.ipa?`[${ipaFix(r.ipa)}]`:'',audio:r?r.audio:'',pos:r?r.pos:'',ru,joined:!!(r&&r.joined),found:!!(r&&r.ipa)}}
+ return {ipa:r&&r.ipa?`[${ipaFix(r.ipa).replace(/^\[|\]$/g,'')}]`:'',audio:r?r.audio:'',pos:r?r.pos:'',ru,joined:!!(r&&r.joined),found:!!(r&&r.ipa)}}
 function parse(txt){return txt.split('\n').map(l=>l.trim().replace(/^\d+[.)]\s*/,'')).filter(Boolean).map(l=>{const m=l.match(/^(.+?)\s*(?:\t|\s[-—–=:]\s|[—–=:])\s*(.+)$/);return m?{en:m[1].trim(),ru:m[2].trim(),ipa:'',pos:'',audio:''}:{en:l,ru:'',ipa:'',pos:'',audio:''}})}
 async function find(withLookup){
  const items=parse(S.src);if(!items.length){toast('Впиши хотя бы одно слово');return}
