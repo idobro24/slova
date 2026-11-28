@@ -61,6 +61,11 @@ textarea{resize:vertical;line-height:1.6}
 .chip small{opacity:.65;margin-left:6px;font-size:13px}
 .chip[aria-pressed=true]{background:var(--mustard);color:#4a2f27}
 .grp{margin-top:22px}
+.sel{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;font:700 16px Nunito,sans-serif;color:var(--ink);background-color:var(--soft);border:2px solid transparent;border-radius:999px;padding:10px 44px 10px 18px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b5603d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:18px}
+.sel.on{background-color:var(--mustard);color:#4a2f27}
+.sel:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.tools{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
+@media(max-width:600px){.tools{grid-template-columns:minmax(0,1fr)}}
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .mode{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:96px;padding:14px;border-radius:22px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:700 16px Nunito,sans-serif;text-align:left;cursor:pointer;transition:transform .15s}
 .mode svg{width:24px;height:24px;color:var(--blue)}.mode b{font-weight:900}.mode span{font-size:13px;color:var(--mut);font-weight:700;line-height:1.25}
@@ -138,7 +143,7 @@ const sv=(p)=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
 const WH=en=>'https://wooordhunt.ru/word/'+encodeURIComponent(String(en).trim().toLowerCase().replace(/^to\s+(?=\S)/,''));
 const ICON={cards:sv('<rect x="3" y="6" width="14" height="13" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v11"/>'),test:sv('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/>'),list:sv('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),book:sv('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/>'),spk:sv('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'),edit:sv('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),del:sv('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),x:sv('<path d="M6 6l12 12M18 6 6 18"/>')};
 const P=ls.get('ew.prefs',{});
-const S={words:ls.get('ew.words',[]),log:ls.get('ew.log',[]),tab:'',set:P.set||'due',mode:P.mode||'cards',dir:P.dir||'en',accent:'uk',draft:ls.get('ew.draft',[]),lesson:'',src:'',sess:null,busy:false,q:''};
+const S={words:ls.get('ew.words',[]),log:ls.get('ew.log',[]),tab:'',set:P.set||'due',mode:P.mode||'cards',dir:P.dir||'en',accent:'uk',draft:ls.get('ew.draft',[]),lesson:'',src:'',sess:null,busy:false,q:'',lf:''};
 S.tab=S.words.length?'review':'add';
 let curAudio=null,realU=null,audioBroken=false;const SILENT='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';const blobs=new Map();const STANDALONE=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
 if(!ls.get('ew.ipa2',false)){let ch=false;S.words.forEach(w=>{if(w.ipa){const n=ipaFix(w.ipa);if(n!==w.ipa){w.ipa=n;ch=true}}});if(ch)ls.set('ew.words',S.words);ls.set('ew.ipa2',true)}
@@ -166,7 +171,7 @@ async function fetchAudio(w){if(!navigator.onLine)return;const r=await dict(Stri
 function sndInfo(msg){const el=$('#snd');if(!el)return;loadV();const gb=voices.filter(v=>/^en[-_]GB/i.test(v.lang));const v=pickVoice();
  el.hidden=false;el.textContent=`${msg}\n\nРежим: ${STANDALONE?'приложение с экрана «Домой»':'браузер'}\nГолосов в системе: ${voices.length}, британских: ${gb.length}\nГолос для слов: ${v?v.name+' ('+v.lang+')':'не найден'}\nИнтернет: ${navigator.onLine?'есть':'нет'}`}
 function soundTest(kind){if(kind==='rec'){const w=S.words.find(x=>x.audio&&blobs.has(x.audio))||S.words.find(x=>x.audio);if(!w){sndInfo('Записи пока не загружены — нужен интернет. Озвучка идёт голосом айфона.');return}
-    audioBroken=false;playRec(w).then(ok=>sndInfo(ok?`Запись «${w.en}» запущена. Если не слышно — дело в громкости или бесшумном режиме.`:`Запись «${w.en}» не запустилась — слова будет читать голос айфона.`));return}
+    playRec(w).then(ok=>{if(!ok)markBad(w);sndInfo(ok?`Запись «${w.en}» запущена. Если не слышно — дело в громкости или бесшумном режиме.`:`Запись «${w.en}» в словаре повреждена — это слово будет читать голос айфона. Нажми ещё раз, чтобы проверить запись другого слова.`)});return}
  if(!('speechSynthesis' in window)){sndInfo('Голос айфона недоступен в этом режиме.');return}
  const u=new SpeechSynthesisUtterance('Hello! This is a sound check.');const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';let st=false;
  u.onstart=()=>{st=true;sndInfo('Голос начал говорить. Если не слышно — проверь бесшумный режим и громкость.')};u.onerror=e=>sndInfo('Голос не сработал: '+(e.error||'ошибка'));
@@ -178,7 +183,8 @@ async function audioURL(url){if(blobs.has(url))return blobs.get(url);let res=nul
 function playRec(w){const a=new Audio();a.preload='auto';try{a.setAttribute('playsinline','');a.src=SILENT;const p0=a.play();if(p0&&p0.catch)p0.catch(()=>{})}catch(e){}
  if(curAudio&&curAudio!==a){try{curAudio.pause()}catch(e){}}curAudio=a;
  return audioURL(w.audio).then(u=>{if(curAudio!==a)return true;a.src=u||w.audio;return a.play().then(()=>true)}).catch(()=>false)}
-function say(w){if(w.audio&&!audioBroken){playRec(w).then(ok=>{if(!ok){audioBroken=true;webSay(w.en)}});return}
+function markBad(w){const cur=S.words.find(x=>x.id===w.id);if(cur&&cur.audio===w.audio)putWord({...cur,audio:'',audioChecked:true,audioBad:w.audio})}
+function say(w){if(w.audio){playRec(w).then(ok=>{if(!ok){markBad(w);webSay(w.en)}});return}
  webSay(w.en);if(!w.audio&&!w.audioChecked&&w.id)fetchAudio(w)}
 async function fillAudio(){if(!navigator.onLine)return;const todo=S.words.filter(w=>!w.audio&&!w.audioChecked).slice(0,40);for(const w of todo){await fetchAudio(w);await new Promise(r=>setTimeout(r,300))}
  for(const w of S.words.filter(x=>x.audio).slice(-150)){await audioURL(w.audio).catch(()=>null)}}
@@ -199,7 +205,7 @@ async function dict(word){
   const ipa=clean(best?best.text:j.find(e=>e.phonetic)?.phonetic);
   const audio=(ph.find(p=>(p.audio||'').endsWith(want))||ph.find(p=>/^https:/.test(p.audio||''))||{}).audio||'';
   const p=j[0].meanings&&j[0].meanings[0]&&j[0].meanings[0].partOfSpeech;
-  return {ipa,audio:/^https:/.test(audio)?audio:'',pos:POS[p]||''}}catch(e){return null}}
+  return {ipa,audio:/^https:.*\.mp3(\?|$)/i.test(audio)?audio:'',pos:POS[p]||''}}catch(e){return null}}
 async function translate(word){
  try{const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(word)+'&langpair=en|ru');if(!r.ok)return '';const j=await r.json();const t=String(j&&j.responseData&&j.responseData.translatedText||'').trim();
   if(!t||/MYMEMORY|INVALID|QUERY|LIMIT/i.test(t)||t.toLowerCase()===word.toLowerCase()||!/[а-яё]/i.test(t))return '';return t.toLowerCase()}catch(e){return ''}}
@@ -283,7 +289,8 @@ function reviewHTML(){if(S.sess)return sessHTML();if(!S.words.length)return empt
  const hint={cards:'Видишь слово, вспоминаешь перевод, переворачиваешь карточку.',test:'Выбираешь правильный вариант ответа.',write:'Видишь перевод — пишешь слово по-английски.'}[S.mode];
  const mname=MODES.find(m=>m[0]===S.mode)[1];
  return `<div class="card"><div class="pos">${esc(cur[1])} · ${mname}</div><div class="word">${n} ${plural(n)}</div><div class="tr s">${S.set==='due'&&!n?'На сегодня всё повторено. Можно пройтись по уроку или по всем словам.':hint}</div><div class="row act"><button class="btn pri" data-a="start" ${n?'':'disabled'}>Начать${n>30?' — 30 случайных':''}</button></div></div>
- <div class="grp"><div class="lab">Набор</div><div class="chips">${sets.map(([k,l,c])=>`<button class="chip" data-set="${esc(k)}" aria-pressed="${k===S.set}">${esc(l)}<small>${c}</small></button>`).join('')}</div></div>
+ <div class="grp"><div class="lab">Набор</div><div class="chips">${sets.slice(0,3).map(([k,l,c])=>`<button class="chip" data-set="${esc(k)}" aria-pressed="${k===S.set}">${esc(l)}<small>${c}</small></button>`).join('')}</div>
+ ${sets.length>3?`<label class="lab" for="lsel">Или слова одного урока</label><select id="lsel" class="sel${S.set.startsWith('l:')?' on':''}"><option value="">Выбрать урок…</option>${sets.slice(3).map(([k,l,c])=>`<option value="${esc(k)}" ${k===S.set?'selected':''}>${esc(l)} — ${c} ${plural(c)}</option>`).join('')}</select>`:''}</div>
  <div class="grp"><div class="lab">Как повторять</div><div class="modes">${MODES.map(([k,l,d,ic])=>`<button class="mode" data-mode="${k}" aria-pressed="${k===S.mode}">${ic}<b>${l}</b><span>${d}</span></button>`).join('')}</div></div>
  ${S.mode!=='write'?`<div class="grp"><div class="lab">Направление</div><div class="chips">${[['en','Английский → русский'],['ru','Русский → английский']].map(([k,l])=>`<button class="chip" data-dir="${k}" aria-pressed="${k===S.dir}">${l}</button>`).join('')}</div></div>`:''}`}
 
@@ -295,11 +302,12 @@ function addHTML(){return `<div class="card"><label class="lab" for="lesson">У�
  <p class="mut sm" style="margin:14px 0 0">Транскрипция — британская. Проверить слово можно в словаре WooordHunt.</p></div>${draftHTML()}`}
 function rowHTML(w){return `<div class="w"><div><div><span class="en">${esc(w.en)}</span><span class="ipa">${esc(w.ipa)}</span></div><div class="ru">${esc(w.ru)}${w.pos?` · ${esc(w.pos)}`:''}</div></div><div class="dots" title="Прогресс запоминания">${INT.slice(1).map((_,i)=>`<i class="${i<(w.box||0)?'on':''}"></i>`).join('')}</div><div class="acts"><button class="ib" data-say="${esc(w.id)}" aria-label="Произнести">${ICON.spk}</button><a class="ib" href="${esc(WH(w.en))}" target="_blank" rel="noopener" aria-label="Открыть в WooordHunt" title="WooordHunt">${ICON.book}</a><button class="ib" data-edit="${esc(w.id)}" aria-label="Изменить">${ICON.edit}</button><button class="ib" data-del="${esc(w.id)}" aria-label="Удалить">${ICON.del}</button></div></div>`}
 function renderList(){const el=$('#wl');if(!el)return;const q=S.q.toLowerCase();
- el.innerHTML=lessons().map(([l])=>{const ws=S.words.filter(w=>w.lesson===l&&(!q||w.en.toLowerCase().includes(q)||(w.ru||'').toLowerCase().includes(q))).sort((a,b)=>(a.created||0)-(b.created||0));
+ el.innerHTML=lessons().filter(([l])=>!S.lf||l===S.lf).map(([l])=>{const ws=S.words.filter(w=>w.lesson===l&&(!q||w.en.toLowerCase().includes(q)||(w.ru||'').toLowerCase().includes(q))).sort((a,b)=>(a.created||0)-(b.created||0));
   return ws.length?`<div class="lh"><h3>${esc(l)}</h3><div class="row" style="flex:none;gap:6px"><button class="btn sm" data-list="${esc(l)}">Список</button><button class="btn sm" data-rep="${esc(l)}">Отчёт</button><button class="btn sm pri" data-learn="${esc(l)}">Учить</button></div></div>${ws.map(rowHTML).join('')}`:''}).join('')||'<p class="mut">Ничего не нашлось.</p>'}
 const soundCheck=`<div class="lh"><h3>Проверка звука</h3></div><p class="mut sm" style="margin:0 0 10px">Если слова не озвучиваются, проверь по отдельности запись из словаря и голос айфона.</p><div class="row"><button class="btn" data-a="sndrec">Запись из словаря</button><button class="btn" data-a="sndvoice">Голос айфона</button></div><div class="rep" id="snd" style="margin-top:10px" hidden></div>`;
 const backup=soundCheck+`<div class="lh"><h3>Все слова</h3><button class="btn sm" data-list="*">Отправить список</button></div><div class="lh"><h3>Резервная копия</h3></div><p class="mut sm" style="margin:0 0 10px">Слова хранятся только на этом телефоне. Сохрани копию в «Файлы», чтобы не потерять их или перенести на другое устройство.</p><div class="row"><button class="btn" data-a="export">Сохранить копию</button><label class="btn" style="text-align:center;cursor:pointer;flex:1 1 140px">Загрузить копию<input type="file" id="imp" accept=".json,application/json" hidden></label></div>`;
-function wordsHTML(){if(!S.words.length)return emptyHTML()+backup;return `<input id="q" type="search" placeholder="Поиск по слову или переводу" value="${esc(S.q)}" aria-label="Поиск"><div id="wl"></div>`+backup}
+function wordsHTML(){if(!S.words.length)return emptyHTML()+backup;const ls=lessons();if(S.lf&&!ls.some(([l])=>l===S.lf))S.lf='';
+ return `<div class="tools"><input id="q" type="search" placeholder="Поиск по слову или переводу" value="${esc(S.q)}" aria-label="Поиск">${ls.length>1?`<select id="wsel" class="sel${S.lf?' on':''}" aria-label="Урок"><option value="">Все уроки (${ls.length})</option>${ls.map(([l,c])=>`<option value="${esc(l)}" ${l===S.lf?'selected':''}>${esc(l)} — ${c}</option>`).join('')}</select>`:''}</div><div id="wl"></div>`+backup}
 function exportWords(){const name='slova-'+new Date().toISOString().slice(0,10)+'.json';const blob=new Blob([JSON.stringify({app:'slova-posle-uroka',v:2,words:S.words,log:S.log})],{type:'application/json'});
  try{const file=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Слова после урока'}).catch(()=>{});return}}catch(e){}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
@@ -329,13 +337,13 @@ ${/^урок/i.test(l)?l:'Урок: '+l}
 Все ${n} ${plural(n)} выучены за ${dur(r.msDone)} занятий (${r.daysDone} ${r.daysDone===1?'день':r.daysDone<5?'дня':'дней'})`:'')+
   (r.hard.length?`
 Чаще всего ошибалась: ${r.hard.map(w=>`${w.en} (${w.bad})`).join(', ')}`:'')}
-function listWords(l){return S.words.filter(w=>!l||w.lesson===l).sort((a,b)=>(a.created||0)-(b.created||0))}
-function listText(l,o){const ws=listWords(l);const head=`Английский — ${l?(/^урок/i.test(l)?l:'урок «'+l+'»'):'все слова'} (${ws.length} ${plural(ws.length)})`;
+function listWords(l,learnedFirst){const L=w=>(w.box||0)>=2?0:1;return S.words.filter(w=>!l||w.lesson===l).sort((a,b)=>(learnedFirst?L(a)-L(b):0)||(a.created||0)-(b.created||0))}
+function listText(l,o){const ws=listWords(l,o.mark);const head=`Английский — ${l?(/^урок/i.test(l)?l:'урок «'+l+'»'):'все слова'} (${ws.length} ${plural(ws.length)})`;
  const line=(w,i)=>`${i+1}. ${w.en}${o.ipa&&w.ipa?' '+w.ipa:''}${o.ru&&w.ru?' — '+w.ru:''}${o.mark&&(w.box||0)>=2?' ✓':''}`;
  if(l)return head+'\n\n'+ws.map(line).join('\n')+(o.mark?'\n\n✓ — выучено':'');
- let out=head,i=0;lessons().forEach(([ln])=>{out+='\n\n'+ln+':\n'+listWords(ln).map(w=>line(w,i++)).join('\n')});return out+(o.mark?'\n\n✓ — выучено':'')}
-function listCSV(l){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- return '﻿'+[['Слово','Транскрипция','Перевод','Часть речи','Урок','Выучено','Ошибок'],...listWords(l).map(w=>[w.en,w.ipa,w.ru,w.pos,w.lesson,(w.box||0)>=2?'да':'нет',w.bad||0])].map(r=>r.map(q).join(';')).join('\r\n')}
+ let out=head,i=0;lessons().forEach(([ln])=>{out+='\n\n'+ln+':\n'+listWords(ln,o.mark).map(w=>line(w,i++)).join('\n')});return out+(o.mark?'\n\n✓ — выучено':'')}
+function listCSV(l,learnedFirst){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ return '﻿'+[['Слово','Транскрипция','Перевод','Часть речи','Урок','Выучено','Ошибок'],...listWords(l,learnedFirst).map(w=>[w.en,w.ipa,w.ru,w.pos,w.lesson,(w.box||0)>=2?'да':'нет',w.bad||0])].map(r=>r.map(q).join(';')).join('\r\n')}
 async function shareFile(name,content,type){const blob=new Blob([content],{type});
  try{const file=new File([blob],name,{type});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
@@ -347,7 +355,7 @@ function openList(l){const o=Object.assign({ipa:true,ru:true,mark:false},ls.get(
  <div class="row act"><button class="btn pri" data-m="text">Отправить текстом</button><button class="btn" data-m="csv">Файл для Excel</button></div><div class="row" style="margin-top:10px"><button class="btn" data-m="close">Закрыть</button></div></div>`;
  document.body.append(ov);const upd=()=>{ov.querySelector('#lt').textContent=listText(l,o)};upd();
  ov.addEventListener('change',e=>{const k=e.target.dataset.o;if(k){o[k]=e.target.checked;ls.set('ew.listopts',o);upd()}});
- ov.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(e.target===ov||(m&&m.dataset.m==='close'))ov.remove();else if(m&&m.dataset.m==='text')shareText(listText(l,o));else if(m&&m.dataset.m==='csv')shareFile(`slova-${(l||'vse').replace(/[^\wа-яё]+/gi,'-').toLowerCase()}.csv`,listCSV(l),'text/csv')})}
+ ov.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(e.target===ov||(m&&m.dataset.m==='close'))ov.remove();else if(m&&m.dataset.m==='text')shareText(listText(l,o));else if(m&&m.dataset.m==='csv')shareFile(`slova-${(l||'vse').replace(/[^\wа-яё]+/gi,'-').toLowerCase()}.csv`,listCSV(l,o.mark),'text/csv')})}
 function openReport(l){const r=lessonStats(l),n=r.ws.length,text=reportText(l);const ov=document.createElement('div');ov.className='ov';
  ov.innerHTML=`<div class="dlg" role="dialog" aria-label="Отчёт"><h3>${esc(l)}</h3><div class="kpis"><div class="kpi"><b>${dur(r.ms)}</b>время занятий</div><div class="kpi"><b>${r.learned} из ${n}</b>выучено</div><div class="kpi"><b>${r.logs.length}</b>подходов</div><div class="kpi"><b>${r.all?dur(r.msDone):'—'}</b>выучить все слова</div></div>
  <div class="lab">Текст для преподавателя</div><div class="rep">${esc(text)}</div>
@@ -400,7 +408,9 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.f){const x=S.draft[+t.dataset.i];if(x){x[t.dataset.f]=t.value;if(t.dataset.f==='en')x.audio='';ls.set('ew.draft',S.draft)}return}
  if(t.id==='imp')return;
  if(t.id==='q'){S.q=t.value;renderList()}else if(t.id==='lesson')S.lesson=t.value;else if(t.id==='src')S.src=t.value});
-document.addEventListener('change',e=>{if(e.target.id==='imp'&&e.target.files[0]){importWords(e.target.files[0]);e.target.value=''}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='lsel'){if(t.value){S.set=t.value;savePrefs();render()}return}
+ if(t.id==='wsel'){S.lf=t.value;t.classList.toggle('on',!!t.value);renderList();return}
+ if(e.target.id==='imp'&&e.target.files[0]){importWords(e.target.files[0]);e.target.value=''}});
 document.addEventListener('submit',e=>{if(e.target.id!=='wf')return;e.preventDefault();const s=S.sess;if(!s)return;const w=S.words.find(x=>x.id===s.q[s.i]);const v=$('#wi').value;s.ans=v;s.good=!!v.trim()&&norm(v)===norm(w.en);render();const nb=$('[data-a=next]');if(nb)nb.focus()});
 document.addEventListener('keydown',e=>{const s=S.sess;if(!s||S.tab!=='review'||$('.ov'))return;const inField=/INPUT|TEXTAREA/.test(e.target.tagName);if(inField)return;
  if(s.mode==='cards'){if((e.key===' '||e.key==='Enter')&&!s.shown){e.preventDefault();s.shown=true;render()}else if(s.shown&&e.key==='1')grade(false);else if(s.shown&&e.key==='2')grade(true)}
