@@ -4,6 +4,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Слова">
 <meta name="description" content="Учить английские слова после урока: транскрипция, карточки, тесты и интервальное повторение.">
 <script>try{var s=JSON.parse(localStorage.getItem("ew.season")||"\"auto\"");if(!/^(autumn|winter|spring|summer)$/.test(s)){var m=new Date().getMonth();s=m<2||m==11?"winter":m<5?"spring":m<8?"summer":"autumn"}document.documentElement.setAttribute("data-season",s)}catch(e){document.documentElement.setAttribute("data-season","autumn")}</script>
+<script data-goatcounter="https://slova.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png" type="image/png">
 <title>Слова после урока</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +42,10 @@ nav{position:relative;max-width:760px;margin:20px auto 0;display:flex;gap:6px}
 nav button{flex:1;border:0;background:transparent;color:var(--bandmut);font:800 16px Nunito,sans-serif;padding:12px 6px;min-height:50px;border-radius:20px 20px 0 0;cursor:pointer}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 main{max-width:760px;margin:0 auto;padding:26px max(5vw,16px) 24px}
-.note{max-width:760px;margin:0 auto;padding:0 max(5vw,16px) calc(48px + env(safe-area-inset-bottom));color:var(--mut);font-size:13px}
+.note{max-width:760px;margin:0 auto;padding:0 max(5vw,16px) 14px;color:var(--mut);font-size:13px}
+.fbar{max-width:760px;margin:0 auto;padding:0 max(5vw,16px) calc(40px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.visits{display:inline-flex;align-items:center;gap:8px;background:var(--soft);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700}.visits svg{color:var(--blue);flex:none}
+.by{color:var(--mut);font-size:13px;font-weight:700;text-decoration:none}.by:hover{color:var(--blue)}
 .dnote{grid-column:1/-1;color:var(--mut);font-size:13px}.dnote a,a.dnote{color:var(--blue);font-weight:700}
 .tm{font-variant-numeric:tabular-nums;color:var(--ink)}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.kpi{background:var(--soft);border-radius:18px;padding:12px 14px;font-size:14px;color:var(--mut);font-weight:700}.kpi b{display:block;font-size:22px;font-weight:900;color:var(--ink);line-height:1.2}
@@ -135,7 +139,7 @@ textarea{resize:vertical;line-height:1.6}
 <header><svg class="leaves" id="deco" viewBox="0 0 320 150" preserveAspectRatio="xMaxYMin meet" aria-hidden="true"></svg><div class="top"><h1>Слова после урока</h1><div class="stats" id="stats"></div></div>
 <nav role="tablist"><button data-tab="review" role="tab">Повторить</button><button data-tab="add" role="tab">Добавить</button><button data-tab="words" role="tab">Мои слова</button></nav></header>
 <main></main>
-<p class="note" id="note">Слова хранятся только на этом устройстве. Иногда сохраняй резервную копию во вкладке «Мои слова».</p>
+<footer><p class="note" id="note">Слова хранятся только на этом устройстве. Иногда сохраняй резервную копию во вкладке «Мои слова».</p><div class="fbar"><span class="visits" id="visits" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="vtext"></span></span><a class="by" href="https://github.com/idobro24" target="_blank" rel="noopener">Created by Irina Dobroslavskaya</a></div></footer>
 <div id="toast" hidden role="status"></div>
 <script>
 {
@@ -458,6 +462,11 @@ function applySeason(){const s=curSeason();document.documentElement.setAttribute
 function seasonHTML(){const cur=ls.get('ew.season','auto');return `<div class="lh"><h3>Оформление</h3></div><div class="chips">${[['auto','Авто · '+SEASONS[autoSeason()].toLowerCase()],...Object.entries(SEASONS)].map(([k,l])=>`<button class="chip" data-ssn="${k}" aria-pressed="${cur===k}">${esc(l)}</button>`).join('')}</div><p class="mut sm" style="margin:10px 0 0">В режиме «Авто» оформление меняется само: зима с декабря, весна с марта, лето с июня, осень с сентября.</p>`}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)applySeason()});
 applySeason();
+const GC='slova';
+function showVisits(c){const el=$('#visits');if(!el||!c)return;const n=parseInt(String(c).replace(/\D/g,''),10);if(!n)return;const a=n%10,b=n%100;
+ $('#vtext').textContent=`${c} ${a>=2&&a<=4&&(b<10||b>=20)?'человека':'человек'} открыли за месяц`;el.hidden=false}
+showVisits(ls.get('ew.visits',''));
+if(navigator.onLine)fetch(`https://${GC}.goatcounter.com/counter/TOTAL.json?start=month`).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.count){ls.set('ew.visits',j.count);showVisits(j.count)}}).catch(()=>{});
 render();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 setTimeout(fillAudio,1500);window.addEventListener('online',()=>fillAudio());
