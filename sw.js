@@ -1,6 +1,6 @@
 // Слова после урока — service worker: приложение открывается без интернета.
 // После изменения файлов увеличь номер версии, чтобы телефоны получили обновление.
-const VERSION = 'slova-v2';
+const VERSION = 'slova-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
