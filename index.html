@@ -140,7 +140,7 @@ const ICON={cards:sv('<rect x="3" y="6" width="14" height="13" rx="2"/><path d="
 const P=ls.get('ew.prefs',{});
 const S={words:ls.get('ew.words',[]),log:ls.get('ew.log',[]),tab:'',set:P.set||'due',mode:P.mode||'cards',dir:P.dir||'en',accent:'uk',draft:ls.get('ew.draft',[]),lesson:'',src:'',sess:null,busy:false,q:''};
 S.tab=S.words.length?'review':'add';
-let curAudio=null,realU=null;const STANDALONE=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+let curAudio=null,realU=null,audioBroken=false;const SILENT='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';const blobs=new Map();const STANDALONE=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
 if(!ls.get('ew.ipa2',false)){let ch=false;S.words.forEach(w=>{if(w.ipa){const n=ipaFix(w.ipa);if(n!==w.ipa){w.ipa=n;ch=true}}});if(ch)ls.set('ew.words',S.words);ls.set('ew.ipa2',true)}
 const savePrefs=()=>ls.set('ew.prefs',{set:S.set,mode:S.mode,dir:S.dir,accent:S.accent});
 const saveLocal=()=>{try{localStorage.setItem('ew.words',JSON.stringify(S.words))}catch(e){toast('Не удалось сохранить — память браузера заполнена')}};
@@ -165,16 +165,23 @@ function webSay(t){if(!('speechSynthesis' in window)){toast('Озвучка не
 async function fetchAudio(w){if(!navigator.onLine)return;const r=await dict(String(w.en).replace(/^to\s+(?=\S)/i,'')).catch(()=>null);const cur=S.words.find(x=>x.id===w.id);if(cur)putWord({...cur,audio:r&&r.audio||cur.audio||'',audioChecked:true})}
 function sndInfo(msg){const el=$('#snd');if(!el)return;loadV();const gb=voices.filter(v=>/^en[-_]GB/i.test(v.lang));const v=pickVoice();
  el.hidden=false;el.textContent=`${msg}\n\nРежим: ${STANDALONE?'приложение с экрана «Домой»':'браузер'}\nГолосов в системе: ${voices.length}, британских: ${gb.length}\nГолос для слов: ${v?v.name+' ('+v.lang+')':'не найден'}\nИнтернет: ${navigator.onLine?'есть':'нет'}`}
-function soundTest(kind){if(kind==='rec'){const w=S.words.find(x=>x.audio);if(!w){sndInfo('Записи пока не загружены — нужен интернет. Озвучка идёт голосом айфона.');return}
-  if(!navigator.onLine){sndInfo('Для записи из словаря нужен интернет.');return}
-  const a=new Audio(w.audio);a.play().then(()=>sndInfo(`Запись «${w.en}» запущена. Если не слышно — дело в громкости или бесшумном режиме.`)).catch(e=>sndInfo(`Запись не запустилась: ${e&&e.name||'ошибка'}.`));return}
+function soundTest(kind){if(kind==='rec'){const w=S.words.find(x=>x.audio&&blobs.has(x.audio))||S.words.find(x=>x.audio);if(!w){sndInfo('Записи пока не загружены — нужен интернет. Озвучка идёт голосом айфона.');return}
+    audioBroken=false;playRec(w).then(ok=>sndInfo(ok?`Запись «${w.en}» запущена. Если не слышно — дело в громкости или бесшумном режиме.`:`Запись «${w.en}» не запустилась — слова будет читать голос айфона.`));return}
  if(!('speechSynthesis' in window)){sndInfo('Голос айфона недоступен в этом режиме.');return}
  const u=new SpeechSynthesisUtterance('Hello! This is a sound check.');const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';let st=false;
  u.onstart=()=>{st=true;sndInfo('Голос начал говорить. Если не слышно — проверь бесшумный режим и громкость.')};u.onerror=e=>sndInfo('Голос не сработал: '+(e.error||'ошибка'));
  try{speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}setTimeout(()=>{if(!st)sndInfo('Голос не запустился. В режиме с экрана «Домой» iOS иногда блокирует голос — попробуй закрыть приложение свайпом и открыть снова.')},2500)}
-function say(w){if(w.audio&&navigator.onLine){try{if(curAudio){curAudio.pause();curAudio.src=''}const a=new Audio();a.preload='auto';a.src=w.audio;curAudio=a;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>webSay(w.en));return}catch(e){}}
+async function audioURL(url){if(blobs.has(url))return blobs.get(url);let res=null;
+ try{const c=await caches.open('slova-audio');res=await c.match(url);if(!res){const r=await fetch(url,{mode:'cors'});if(!r.ok)return null;try{await c.put(url,r.clone())}catch(e){}res=r}}
+ catch(e){try{const r=await fetch(url,{mode:'cors'});if(!r.ok)return null;res=r}catch(e2){return null}}
+ const b=await res.blob();if(!b.size)return null;const u=URL.createObjectURL(b.type&&/^audio\//.test(b.type)?b:new Blob([b],{type:'audio/mpeg'}));blobs.set(url,u);return u}
+function playRec(w){const a=new Audio();a.preload='auto';try{a.setAttribute('playsinline','');a.src=SILENT;const p0=a.play();if(p0&&p0.catch)p0.catch(()=>{})}catch(e){}
+ if(curAudio&&curAudio!==a){try{curAudio.pause()}catch(e){}}curAudio=a;
+ return audioURL(w.audio).then(u=>{if(curAudio!==a)return true;a.src=u||w.audio;return a.play().then(()=>true)}).catch(()=>false)}
+function say(w){if(w.audio&&!audioBroken){playRec(w).then(ok=>{if(!ok){audioBroken=true;webSay(w.en)}});return}
  webSay(w.en);if(!w.audio&&!w.audioChecked&&w.id)fetchAudio(w)}
-async function fillAudio(){if(!navigator.onLine)return;const todo=S.words.filter(w=>!w.audio&&!w.audioChecked).slice(0,40);for(const w of todo){await fetchAudio(w);await new Promise(r=>setTimeout(r,300))}}
+async function fillAudio(){if(!navigator.onLine)return;const todo=S.words.filter(w=>!w.audio&&!w.audioChecked).slice(0,40);for(const w of todo){await fetchAudio(w);await new Promise(r=>setTimeout(r,300))}
+ for(const w of S.words.filter(x=>x.audio).slice(-150)){await audioURL(w.audio).catch(()=>null)}}
 
 function lessons(){const m=new Map();S.words.forEach(w=>{const o=m.get(w.lesson)||{n:0,t:0};o.n++;o.t=Math.max(o.t,w.created||0);m.set(w.lesson,o)});return [...m].sort((a,b)=>b[1].t-a[1].t).map(([l,o])=>[l,o.n])}
 function pick(set){const e=endToday();if(set==='due')return S.words.filter(w=>(w.due||0)<=e);if(set==='hard')return S.words.filter(w=>(w.bad||0)>0&&(w.box||0)<=1);if(set==='all')return S.words.slice();return S.words.filter(w=>w.lesson===set.slice(2))}
