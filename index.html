@@ -140,7 +140,7 @@ const ICON={cards:sv('<rect x="3" y="6" width="14" height="13" rx="2"/><path d="
 const P=ls.get('ew.prefs',{});
 const S={words:ls.get('ew.words',[]),log:ls.get('ew.log',[]),tab:'',set:P.set||'due',mode:P.mode||'cards',dir:P.dir||'en',accent:'uk',draft:ls.get('ew.draft',[]),lesson:'',src:'',sess:null,busy:false,q:''};
 S.tab=S.words.length?'review':'add';
-let player=null;
+const AU=new Audio();AU.preload='auto';
 const savePrefs=()=>ls.set('ew.prefs',{set:S.set,mode:S.mode,dir:S.dir,accent:S.accent});
 const saveLocal=()=>{try{localStorage.setItem('ew.words',JSON.stringify(S.words))}catch(e){toast('Не удалось сохранить — память браузера заполнена')}};
 function putWord(w){const i=S.words.findIndex(x=>x.id===w.id);if(i<0)S.words.push(w);else S.words[i]=w;saveLocal()}
@@ -149,8 +149,19 @@ function delWord(id){S.words=S.words.filter(x=>x.id!==id);saveLocal()}
 let tt;
 function toast(msg,act){const el=$('#toast');el.innerHTML=`<span>${esc(msg)}</span>${act?`<button class="btn sm">${esc(act.label)}</button>`:''}`;el.hidden=false;if(act)el.querySelector('button').onclick=()=>{act.fn();el.hidden=true};clearTimeout(tt);tt=setTimeout(()=>{el.hidden=true},act?6000:3800)}
 
-function webSay(t){try{const u=new SpeechSynthesisUtterance(t);u.lang=S.accent==='us'?'en-US':'en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Озвучка недоступна в этом браузере')}}
-function say(w){if(w.audio&&navigator.onLine){try{if(player)player.pause();player=new Audio(w.audio);player.play().catch(()=>webSay(w.en));return}catch(e){}}webSay(w.en)}
+let voices=[];const loadV=()=>{try{voices=speechSynthesis.getVoices()||[]}catch(e){}};loadV();try{speechSynthesis.addEventListener('voiceschanged',loadV)}catch(e){}
+function pickVoice(){if(!voices.length)loadV();const gb=voices.filter(v=>/^en[-_]GB/i.test(v.lang));const pref=['Daniel','Kate','Serena','Arthur','Martha','Stephanie','Google UK English Female','Google UK English Male'];
+ return gb.find(v=>pref.some(p=>v.name.includes(p)))||gb[0]||voices.find(v=>/^en[-_]/i.test(v.lang))||null}
+function soundHint(force){if(force||!ls.get('ew.soundhint',false)){ls.set('ew.soundhint',true);toast('Нет звука? Выключи бесшумный режим (переключатель сбоку айфона) и прибавь громкость')}}
+function webSay(t){if(!('speechSynthesis' in window)){toast('Озвучка недоступна в этом браузере');return}
+ const ss=speechSynthesis;try{if(ss.speaking||ss.pending)ss.cancel();if(ss.paused)ss.resume();
+  const u=new SpeechSynthesisUtterance(t);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=.9;u.volume=1;
+  let started=false;u.onstart=()=>{started=true};u.onerror=e=>{if(!started&&e.error!=='interrupted'&&e.error!=='canceled')soundHint(true)};
+  ss.speak(u);setTimeout(()=>{if(!started&&!ss.speaking)soundHint(true)},2500);soundHint(false)}catch(e){soundHint(true)}}
+async function fetchAudio(w){if(!navigator.onLine)return;const r=await dict(String(w.en).replace(/^to\s+(?=\S)/i,'')).catch(()=>null);const cur=S.words.find(x=>x.id===w.id);if(cur)putWord({...cur,audio:r&&r.audio||cur.audio||'',audioChecked:true})}
+function say(w){if(w.audio&&navigator.onLine){try{AU.pause();AU.src=w.audio;AU.currentTime=0;const pr=AU.play();if(pr&&pr.catch)pr.catch(()=>webSay(w.en));return}catch(e){}}
+ webSay(w.en);if(!w.audio&&!w.audioChecked&&w.id)fetchAudio(w)}
+async function fillAudio(){if(!navigator.onLine)return;const todo=S.words.filter(w=>!w.audio&&!w.audioChecked).slice(0,40);for(const w of todo){await fetchAudio(w);await new Promise(r=>setTimeout(r,300))}}
 
 function lessons(){const m=new Map();S.words.forEach(w=>{const o=m.get(w.lesson)||{n:0,t:0};o.n++;o.t=Math.max(o.t,w.created||0);m.set(w.lesson,o)});return [...m].sort((a,b)=>b[1].t-a[1].t).map(([l,o])=>[l,o.n])}
 function pick(set){const e=endToday();if(set==='due')return S.words.filter(w=>(w.due||0)<=e);if(set==='hard')return S.words.filter(w=>(w.bad||0)>0&&(w.box||0)<=1);if(set==='all')return S.words.slice();return S.words.filter(w=>w.lesson===set.slice(2))}
@@ -373,6 +384,7 @@ document.addEventListener('keydown',e=>{const s=S.sess;if(!s||S.tab!=='review'||
 
 render();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+setTimeout(fillAudio,1500);window.addEventListener('online',()=>fillAudio());
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 }
 </script>
