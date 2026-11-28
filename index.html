@@ -140,7 +140,7 @@ const ICON={cards:sv('<rect x="3" y="6" width="14" height="13" rx="2"/><path d="
 const P=ls.get('ew.prefs',{});
 const S={words:ls.get('ew.words',[]),log:ls.get('ew.log',[]),tab:'',set:P.set||'due',mode:P.mode||'cards',dir:P.dir||'en',accent:'uk',draft:ls.get('ew.draft',[]),lesson:'',src:'',sess:null,busy:false,q:''};
 S.tab=S.words.length?'review':'add';
-const AU=new Audio();AU.preload='auto';
+let curAudio=null,realU=null;const STANDALONE=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
 const savePrefs=()=>ls.set('ew.prefs',{set:S.set,mode:S.mode,dir:S.dir,accent:S.accent});
 const saveLocal=()=>{try{localStorage.setItem('ew.words',JSON.stringify(S.words))}catch(e){toast('Не удалось сохранить — память браузера заполнена')}};
 function putWord(w){const i=S.words.findIndex(x=>x.id===w.id);if(i<0)S.words.push(w);else S.words[i]=w;saveLocal()}
@@ -150,16 +150,28 @@ let tt;
 function toast(msg,act){const el=$('#toast');el.innerHTML=`<span>${esc(msg)}</span>${act?`<button class="btn sm">${esc(act.label)}</button>`:''}`;el.hidden=false;if(act)el.querySelector('button').onclick=()=>{act.fn();el.hidden=true};clearTimeout(tt);tt=setTimeout(()=>{el.hidden=true},act?6000:3800)}
 
 let voices=[];const loadV=()=>{try{voices=speechSynthesis.getVoices()||[]}catch(e){}};loadV();try{speechSynthesis.addEventListener('voiceschanged',loadV)}catch(e){}
+{let n=0;const iv=setInterval(()=>{loadV();if(voices.length||++n>20)clearInterval(iv)},500)}
+function warmSpeech(){try{loadV();if(!voices.length&&'speechSynthesis' in window){const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='en-GB';speechSynthesis.speak(u);setTimeout(loadV,300)}}catch(e){}}
+document.addEventListener('touchend',warmSpeech,{once:true,capture:true});document.addEventListener('mousedown',warmSpeech,{once:true,capture:true});
 function pickVoice(){if(!voices.length)loadV();const gb=voices.filter(v=>/^en[-_]GB/i.test(v.lang));const pref=['Daniel','Kate','Serena','Arthur','Martha','Stephanie','Google UK English Female','Google UK English Male'];
  return gb.find(v=>pref.some(p=>v.name.includes(p)))||gb[0]||voices.find(v=>/^en[-_]/i.test(v.lang))||null}
 function soundHint(force){if(force||!ls.get('ew.soundhint',false)){ls.set('ew.soundhint',true);toast('Нет звука? Выключи бесшумный режим (переключатель сбоку айфона) и прибавь громкость')}}
 function webSay(t){if(!('speechSynthesis' in window)){toast('Озвучка недоступна в этом браузере');return}
- const ss=speechSynthesis;try{if(ss.speaking||ss.pending)ss.cancel();if(ss.paused)ss.resume();
-  const u=new SpeechSynthesisUtterance(t);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=.9;u.volume=1;
+ const ss=speechSynthesis;try{loadV();if(realU&&(ss.speaking||ss.pending))ss.cancel();if(ss.paused)ss.resume();
+  const u=new SpeechSynthesisUtterance(t);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=.9;u.volume=1;realU=u;u.onend=()=>{if(realU===u)realU=null};
   let started=false;u.onstart=()=>{started=true};u.onerror=e=>{if(!started&&e.error!=='interrupted'&&e.error!=='canceled')soundHint(true)};
   ss.speak(u);setTimeout(()=>{if(!started&&!ss.speaking)soundHint(true)},2500);soundHint(false)}catch(e){soundHint(true)}}
 async function fetchAudio(w){if(!navigator.onLine)return;const r=await dict(String(w.en).replace(/^to\s+(?=\S)/i,'')).catch(()=>null);const cur=S.words.find(x=>x.id===w.id);if(cur)putWord({...cur,audio:r&&r.audio||cur.audio||'',audioChecked:true})}
-function say(w){if(w.audio&&navigator.onLine){try{AU.pause();AU.src=w.audio;AU.currentTime=0;const pr=AU.play();if(pr&&pr.catch)pr.catch(()=>webSay(w.en));return}catch(e){}}
+function sndInfo(msg){const el=$('#snd');if(!el)return;loadV();const gb=voices.filter(v=>/^en[-_]GB/i.test(v.lang));const v=pickVoice();
+ el.hidden=false;el.textContent=`${msg}\n\nРежим: ${STANDALONE?'приложение с экрана «Домой»':'браузер'}\nГолосов в системе: ${voices.length}, британских: ${gb.length}\nГолос для слов: ${v?v.name+' ('+v.lang+')':'не найден'}\nИнтернет: ${navigator.onLine?'есть':'нет'}`}
+function soundTest(kind){if(kind==='rec'){const w=S.words.find(x=>x.audio);if(!w){sndInfo('Записи пока не загружены — нужен интернет. Озвучка идёт голосом айфона.');return}
+  if(!navigator.onLine){sndInfo('Для записи из словаря нужен интернет.');return}
+  const a=new Audio(w.audio);a.play().then(()=>sndInfo(`Запись «${w.en}» запущена. Если не слышно — дело в громкости или бесшумном режиме.`)).catch(e=>sndInfo(`Запись не запустилась: ${e&&e.name||'ошибка'}.`));return}
+ if(!('speechSynthesis' in window)){sndInfo('Голос айфона недоступен в этом режиме.');return}
+ const u=new SpeechSynthesisUtterance('Hello! This is a sound check.');const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';let st=false;
+ u.onstart=()=>{st=true;sndInfo('Голос начал говорить. Если не слышно — проверь бесшумный режим и громкость.')};u.onerror=e=>sndInfo('Голос не сработал: '+(e.error||'ошибка'));
+ try{speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}setTimeout(()=>{if(!st)sndInfo('Голос не запустился. В режиме с экрана «Домой» iOS иногда блокирует голос — попробуй закрыть приложение свайпом и открыть снова.')},2500)}
+function say(w){if(w.audio&&navigator.onLine){try{if(curAudio){curAudio.pause();curAudio.src=''}const a=new Audio();a.preload='auto';a.src=w.audio;curAudio=a;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>webSay(w.en));return}catch(e){}}
  webSay(w.en);if(!w.audio&&!w.audioChecked&&w.id)fetchAudio(w)}
 async function fillAudio(){if(!navigator.onLine)return;const todo=S.words.filter(w=>!w.audio&&!w.audioChecked).slice(0,40);for(const w of todo){await fetchAudio(w);await new Promise(r=>setTimeout(r,300))}}
 
@@ -274,7 +286,8 @@ function rowHTML(w){return `<div class="w"><div><div><span class="en">${esc(w.en
 function renderList(){const el=$('#wl');if(!el)return;const q=S.q.toLowerCase();
  el.innerHTML=lessons().map(([l])=>{const ws=S.words.filter(w=>w.lesson===l&&(!q||w.en.toLowerCase().includes(q)||(w.ru||'').toLowerCase().includes(q))).sort((a,b)=>(a.created||0)-(b.created||0));
   return ws.length?`<div class="lh"><h3>${esc(l)}</h3><div class="row" style="flex:none;gap:6px"><button class="btn sm" data-list="${esc(l)}">Список</button><button class="btn sm" data-rep="${esc(l)}">Отчёт</button><button class="btn sm pri" data-learn="${esc(l)}">Учить</button></div></div>${ws.map(rowHTML).join('')}`:''}).join('')||'<p class="mut">Ничего не нашлось.</p>'}
-const backup=`<div class="lh"><h3>Все слова</h3><button class="btn sm" data-list="*">Отправить список</button></div><div class="lh"><h3>Резервная копия</h3></div><p class="mut sm" style="margin:0 0 10px">Слова хранятся только на этом телефоне. Сохрани копию в «Файлы», чтобы не потерять их или перенести на другое устройство.</p><div class="row"><button class="btn" data-a="export">Сохранить копию</button><label class="btn" style="text-align:center;cursor:pointer;flex:1 1 140px">Загрузить копию<input type="file" id="imp" accept=".json,application/json" hidden></label></div>`;
+const soundCheck=`<div class="lh"><h3>Проверка звука</h3></div><p class="mut sm" style="margin:0 0 10px">Если слова не озвучиваются, проверь по отдельности запись из словаря и голос айфона.</p><div class="row"><button class="btn" data-a="sndrec">Запись из словаря</button><button class="btn" data-a="sndvoice">Голос айфона</button></div><div class="rep" id="snd" style="margin-top:10px" hidden></div>`;
+const backup=soundCheck+`<div class="lh"><h3>Все слова</h3><button class="btn sm" data-list="*">Отправить список</button></div><div class="lh"><h3>Резервная копия</h3></div><p class="mut sm" style="margin:0 0 10px">Слова хранятся только на этом телефоне. Сохрани копию в «Файлы», чтобы не потерять их или перенести на другое устройство.</p><div class="row"><button class="btn" data-a="export">Сохранить копию</button><label class="btn" style="text-align:center;cursor:pointer;flex:1 1 140px">Загрузить копию<input type="file" id="imp" accept=".json,application/json" hidden></label></div>`;
 function wordsHTML(){if(!S.words.length)return emptyHTML()+backup;return `<input id="q" type="search" placeholder="Поиск по слову или переводу" value="${esc(S.q)}" aria-label="Поиск"><div id="wl"></div>`+backup}
 function exportWords(){const name='slova-'+new Date().toISOString().slice(0,10)+'.json';const blob=new Blob([JSON.stringify({app:'slova-posle-uroka',v:2,words:S.words,log:S.log})],{type:'application/json'});
  try{const file=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Слова после урока'}).catch(()=>{});return}}catch(e){}
@@ -361,6 +374,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data
  switch(d.a){
   case 'find':find(true);break;case 'manual':find(false);break;case 'save':saveDraft();break;
   case 'export':exportWords();break;
+  case 'sndrec':soundTest('rec');break;case 'sndvoice':soundTest('voice');break;
   case 'clear':S.draft=[];ls.set('ew.draft',[]);render();break;
   case 'goadd':S.tab='add';render();break;
   case 'start':start(pick(S.set));break;
