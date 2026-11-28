@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f6cdb3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#4a2f28" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8c993">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Слова">
 <meta name="description" content="Учить английские слова после урока: транскрипция, карточки, тесты и интервальное повторение.">
+<script>try{var s=JSON.parse(localStorage.getItem("ew.season")||"\"auto\"");if(!/^(autumn|winter|spring|summer)$/.test(s)){var m=new Date().getMonth();s=m<2||m==11?"winter":m<5?"spring":m<8?"summer":"autumn"}document.documentElement.setAttribute("data-season",s)}catch(e){document.documentElement.setAttribute("data-season","autumn")}</script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png" type="image/png">
 <title>Слова после урока</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,16 +14,24 @@
    PICTURE: the live flash card, large and soft, with a pressed leaf in its corner; leaves drift in the header
    COLOUR and TYPE: pastel autumn — peach, terracotta, sage, mustard, dusty rose on warm paper; Nunito + Noto Serif for words and IPA
    LAYOUT: peach header with tabs and leaves, then one working column up to 760px */
-:root{color-scheme:light;--bg:#fff7ef;--ink:#4a2f27;--mut:#8a6a5e;--line:#f0dccb;--paper:#fffdf9;--rule:#f6e7da;--blue:#b5603d;--band:#f6cdb3;--bandink:#4a2f27;--bandmut:#86584a;--coral:#d98a8a;--ok:#6a8a55;--mustard:#e6b450;--soft:#fbeee2;--on:#fff;--pri:#c46d4a;}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#241a17;--ink:#f6e6da;--mut:#c9ab9c;--line:#46332c;--paper:#2f2320;--rule:#3a2b26;--blue:#f2a682;--band:#4a2f28;--bandink:#fbe9dc;--bandmut:#d9b3a2;--coral:#e8a3a0;--ok:#a8c493;--mustard:#e8c06a;--soft:#33251f;--on:#241a17;--pri:#f2a682}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#241a17;--ink:#f6e6da;--mut:#c9ab9c;--line:#46332c;--paper:#2f2320;--rule:#3a2b26;--blue:#f2a682;--band:#4a2f28;--bandink:#fbe9dc;--bandmut:#d9b3a2;--coral:#e8a3a0;--ok:#a8c493;--mustard:#e8c06a;--soft:#33251f;--on:#241a17;--pri:#f2a682}
+:root{color-scheme:light;--bg:#fdf0e2;--ink:#4b2a1c;--mut:#8c624c;--line:#f0d5bd;--paper:#fffaf3;--rule:#f5e2cd;--blue:#b9542a;--bandbg:linear-gradient(165deg,#f8c993 0%,#f0a46f 100%);--bandink:#4b2312;--bandmut:#7c4127;--coral:#dc8a76;--ok:#78925a;--mustard:#f2b84f;--soft:#fbe4cd;--on:#ffffff;--pri:#c95f2c;--hiink:#4b2a1c;--shadow:rgba(170,80,30,.38);--glow:rgba(255,226,160,.75);--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2C30 9 33 22 20 38C7 22 10 9 20 2Z' fill='%23f2b84f' fill-opacity='.6'/%3E%3Cpath d='M20 6V36M20 16l6-4M20 22l-6-4M20 27l6-4' stroke='%23c95f2c' stroke-opacity='.5' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+:root[data-season=autumn]{color-scheme:light;--bg:#fdf0e2;--ink:#4b2a1c;--mut:#8c624c;--line:#f0d5bd;--paper:#fffaf3;--rule:#f5e2cd;--blue:#b9542a;--bandbg:linear-gradient(165deg,#f8c993 0%,#f0a46f 100%);--bandink:#4b2312;--bandmut:#7c4127;--coral:#dc8a76;--ok:#78925a;--mustard:#f2b84f;--soft:#fbe4cd;--on:#ffffff;--pri:#c95f2c;--hiink:#4b2a1c;--shadow:rgba(170,80,30,.38);--glow:rgba(255,226,160,.75);--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2C30 9 33 22 20 38C7 22 10 9 20 2Z' fill='%23f2b84f' fill-opacity='.6'/%3E%3Cpath d='M20 6V36M20 16l6-4M20 22l-6-4M20 27l6-4' stroke='%23c95f2c' stroke-opacity='.5' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+:root[data-season=winter]{color-scheme:light;--bg:#f3f6fc;--ink:#2c3552;--mut:#6a7596;--line:#dde4f3;--paper:#fbfcff;--rule:#e7edf8;--blue:#5b6fb8;--bandbg:linear-gradient(165deg,#e2eafa 0%,#c3d0f2 100%);--bandink:#2c3552;--bandmut:#55639a;--coral:#e7a0b4;--ok:#62a896;--mustard:#cbbff2;--soft:#e9eefa;--on:#ffffff;--pri:#6a80c8;--hiink:#2a2f55;--shadow:rgba(70,90,150,.3);--glow:rgba(255,255,255,.85);--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='%238ea2dc' stroke-width='2.2' stroke-linecap='round' fill='none' opacity='.7'%3E%3Cpath d='M20 3V37M5 11.5L35 28.5M5 28.5L35 11.5'/%3E%3Cpath d='M15 6l5 4 5-4M15 34l5-4 5 4M6 17l6 0-2-6M34 17l-6 0 2-6M6 23l6 0-2 6M34 23l-6 0 2 6'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-season=spring]{color-scheme:light;--bg:#fdf5f7;--ink:#4d2b3a;--mut:#93687b;--line:#f3d9e2;--paper:#fffbfc;--rule:#f8e5ec;--blue:#c25a82;--bandbg:linear-gradient(165deg,#fde2ea 0%,#f5c3d3 100%);--bandink:#4d2b3a;--bandmut:#8a4e67;--coral:#e89aa8;--ok:#74a96d;--mustard:#d4eab0;--soft:#fbe7ee;--on:#ffffff;--pri:#d0729a;--hiink:#33441c;--shadow:rgba(190,90,130,.28);--glow:rgba(255,255,255,.8);--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23f4b3c7' fill-opacity='.75'%3E%3Ccircle cx='20' cy='9' r='8'/%3E%3Ccircle cx='30.5' cy='16.5' r='8'/%3E%3Ccircle cx='26.5' cy='29' r='8'/%3E%3Ccircle cx='13.5' cy='29' r='8'/%3E%3Ccircle cx='9.5' cy='16.5' r='8'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='4.5' fill='%23f2c65a' fill-opacity='.85'/%3E%3C/svg%3E")}
+:root[data-season=summer]{color-scheme:light;--bg:#fffaf0;--ink:#3e3524;--mut:#857759;--line:#f3e5c2;--paper:#fffdf7;--rule:#f8eed4;--blue:#cf6c4b;--bandbg:linear-gradient(165deg,#fff0bf 0%,#ffd8a0 100%);--bandink:#4a3618;--bandmut:#86662f;--coral:#f1a08f;--ok:#4fa99c;--mustard:#a8e0d8;--soft:#fdf0d4;--on:#ffffff;--pri:#ea8660;--hiink:#1d4843;--shadow:rgba(200,140,60,.3);--glow:rgba(255,255,230,.85);--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23fff' stroke='%23f1c87a' stroke-width='1'%3E%3Cellipse cx='20' cy='8' rx='5' ry='8'/%3E%3Cellipse cx='20' cy='32' rx='5' ry='8'/%3E%3Cellipse cx='8' cy='20' rx='8' ry='5'/%3E%3Cellipse cx='32' cy='20' rx='8' ry='5'/%3E%3Cellipse cx='11.5' cy='11.5' rx='5' ry='8' transform='rotate(-45 11.5 11.5)'/%3E%3Cellipse cx='28.5' cy='28.5' rx='5' ry='8' transform='rotate(-45 28.5 28.5)'/%3E%3Cellipse cx='28.5' cy='11.5' rx='5' ry='8' transform='rotate(45 28.5 11.5)'/%3E%3Cellipse cx='11.5' cy='28.5' rx='5' ry='8' transform='rotate(45 11.5 28.5)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='6' fill='%23f6c445'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root[data-season=autumn]:not([data-theme=light]){color-scheme:dark;--bg:#221710;--ink:#f7e4d3;--mut:#cfa88f;--line:#48311f;--paper:#2d1f15;--rule:#3a2a1d;--blue:#f4a46f;--bandbg:linear-gradient(165deg,#61361f 0%,#3f2315 100%);--bandink:#fde7d3;--bandmut:#e2b394;--coral:#e9a08f;--ok:#a9c38a;--mustard:#eebd5c;--soft:#33241a;--on:#221710;--pri:#f4a46f;--hiink:#3a220f;--shadow:rgba(0,0,0,.5);--glow:rgba(255,190,110,.22);--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2C30 9 33 22 20 38C7 22 10 9 20 2Z' fill='%23f2b84f' fill-opacity='.6'/%3E%3Cpath d='M20 6V36M20 16l6-4M20 22l-6-4M20 27l6-4' stroke='%23c95f2c' stroke-opacity='.5' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}:root[data-season=winter]:not([data-theme=light]){color-scheme:dark;--bg:#131a2b;--ink:#e6ecfa;--mut:#a6b1cf;--line:#2b3550;--paper:#1a2237;--rule:#232c45;--blue:#a9b8f0;--bandbg:linear-gradient(165deg,#2c3866 0%,#1b2344 100%);--bandink:#eef2ff;--bandmut:#b3bfe6;--coral:#eba8bb;--ok:#93d1bf;--mustard:#b9aaee;--soft:#212a42;--on:#131a2b;--pri:#a9b8f0;--hiink:#1f1d45;--shadow:rgba(0,0,0,.5);--glow:rgba(190,210,255,.18);--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='%238ea2dc' stroke-width='2.2' stroke-linecap='round' fill='none' opacity='.7'%3E%3Cpath d='M20 3V37M5 11.5L35 28.5M5 28.5L35 11.5'/%3E%3Cpath d='M15 6l5 4 5-4M15 34l5-4 5 4M6 17l6 0-2-6M34 17l-6 0 2-6M6 23l6 0-2 6M34 23l-6 0 2 6'/%3E%3C/g%3E%3C/svg%3E")}:root[data-season=spring]:not([data-theme=light]){color-scheme:dark;--bg:#21171f;--ink:#f8e6ee;--mut:#d3aabb;--line:#45303c;--paper:#2c1f28;--rule:#382832;--blue:#f2a0bf;--bandbg:linear-gradient(165deg,#5e3147 0%,#3d2030 100%);--bandink:#fde9f1;--bandmut:#e3b2c6;--coral:#eaa3b1;--ok:#a8d39f;--mustard:#c8e29d;--soft:#35242e;--on:#21171f;--pri:#f2a0bf;--hiink:#2b3a16;--shadow:rgba(0,0,0,.5);--glow:rgba(255,190,220,.18);--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23f4b3c7' fill-opacity='.75'%3E%3Ccircle cx='20' cy='9' r='8'/%3E%3Ccircle cx='30.5' cy='16.5' r='8'/%3E%3Ccircle cx='26.5' cy='29' r='8'/%3E%3Ccircle cx='13.5' cy='29' r='8'/%3E%3Ccircle cx='9.5' cy='16.5' r='8'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='4.5' fill='%23f2c65a' fill-opacity='.85'/%3E%3C/svg%3E")}:root[data-season=summer]:not([data-theme=light]){color-scheme:dark;--bg:#13201f;--ink:#f3ecda;--mut:#c9bc9c;--line:#2f3b38;--paper:#1b2a28;--rule:#253532;--blue:#f6a988;--bandbg:linear-gradient(165deg,#275855 0%,#173634 100%);--bandink:#fff4dc;--bandmut:#cfe1d8;--coral:#f3ab9b;--ok:#8fd4c8;--mustard:#93d6cc;--soft:#22312f;--on:#13201f;--pri:#f6a988;--hiink:#123a35;--shadow:rgba(0,0,0,.5);--glow:rgba(255,230,170,.16);--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23fff' stroke='%23f1c87a' stroke-width='1'%3E%3Cellipse cx='20' cy='8' rx='5' ry='8'/%3E%3Cellipse cx='20' cy='32' rx='5' ry='8'/%3E%3Cellipse cx='8' cy='20' rx='8' ry='5'/%3E%3Cellipse cx='32' cy='20' rx='8' ry='5'/%3E%3Cellipse cx='11.5' cy='11.5' rx='5' ry='8' transform='rotate(-45 11.5 11.5)'/%3E%3Cellipse cx='28.5' cy='28.5' rx='5' ry='8' transform='rotate(-45 28.5 28.5)'/%3E%3Cellipse cx='28.5' cy='11.5' rx='5' ry='8' transform='rotate(45 28.5 11.5)'/%3E%3Cellipse cx='11.5' cy='28.5' rx='5' ry='8' transform='rotate(45 11.5 28.5)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='6' fill='%23f6c445'/%3E%3C/svg%3E")}}
+:root[data-season=autumn][data-theme=dark]{color-scheme:dark;--bg:#221710;--ink:#f7e4d3;--mut:#cfa88f;--line:#48311f;--paper:#2d1f15;--rule:#3a2a1d;--blue:#f4a46f;--bandbg:linear-gradient(165deg,#61361f 0%,#3f2315 100%);--bandink:#fde7d3;--bandmut:#e2b394;--coral:#e9a08f;--ok:#a9c38a;--mustard:#eebd5c;--soft:#33241a;--on:#221710;--pri:#f4a46f;--hiink:#3a220f;--shadow:rgba(0,0,0,.5);--glow:rgba(255,190,110,.22);--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2C30 9 33 22 20 38C7 22 10 9 20 2Z' fill='%23f2b84f' fill-opacity='.6'/%3E%3Cpath d='M20 6V36M20 16l6-4M20 22l-6-4M20 27l6-4' stroke='%23c95f2c' stroke-opacity='.5' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+:root[data-season=winter][data-theme=dark]{color-scheme:dark;--bg:#131a2b;--ink:#e6ecfa;--mut:#a6b1cf;--line:#2b3550;--paper:#1a2237;--rule:#232c45;--blue:#a9b8f0;--bandbg:linear-gradient(165deg,#2c3866 0%,#1b2344 100%);--bandink:#eef2ff;--bandmut:#b3bfe6;--coral:#eba8bb;--ok:#93d1bf;--mustard:#b9aaee;--soft:#212a42;--on:#131a2b;--pri:#a9b8f0;--hiink:#1f1d45;--shadow:rgba(0,0,0,.5);--glow:rgba(190,210,255,.18);--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='%238ea2dc' stroke-width='2.2' stroke-linecap='round' fill='none' opacity='.7'%3E%3Cpath d='M20 3V37M5 11.5L35 28.5M5 28.5L35 11.5'/%3E%3Cpath d='M15 6l5 4 5-4M15 34l5-4 5 4M6 17l6 0-2-6M34 17l-6 0 2-6M6 23l6 0-2 6M34 23l-6 0 2 6'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-season=spring][data-theme=dark]{color-scheme:dark;--bg:#21171f;--ink:#f8e6ee;--mut:#d3aabb;--line:#45303c;--paper:#2c1f28;--rule:#382832;--blue:#f2a0bf;--bandbg:linear-gradient(165deg,#5e3147 0%,#3d2030 100%);--bandink:#fde9f1;--bandmut:#e3b2c6;--coral:#eaa3b1;--ok:#a8d39f;--mustard:#c8e29d;--soft:#35242e;--on:#21171f;--pri:#f2a0bf;--hiink:#2b3a16;--shadow:rgba(0,0,0,.5);--glow:rgba(255,190,220,.18);--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23f4b3c7' fill-opacity='.75'%3E%3Ccircle cx='20' cy='9' r='8'/%3E%3Ccircle cx='30.5' cy='16.5' r='8'/%3E%3Ccircle cx='26.5' cy='29' r='8'/%3E%3Ccircle cx='13.5' cy='29' r='8'/%3E%3Ccircle cx='9.5' cy='16.5' r='8'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='4.5' fill='%23f2c65a' fill-opacity='.85'/%3E%3C/svg%3E")}
+:root[data-season=summer][data-theme=dark]{color-scheme:dark;--bg:#13201f;--ink:#f3ecda;--mut:#c9bc9c;--line:#2f3b38;--paper:#1b2a28;--rule:#253532;--blue:#f6a988;--bandbg:linear-gradient(165deg,#275855 0%,#173634 100%);--bandink:#fff4dc;--bandmut:#cfe1d8;--coral:#f3ab9b;--ok:#8fd4c8;--mustard:#93d6cc;--soft:#22312f;--on:#13201f;--pri:#f6a988;--hiink:#123a35;--shadow:rgba(0,0,0,.5);--glow:rgba(255,230,170,.16);--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23fff' stroke='%23f1c87a' stroke-width='1'%3E%3Cellipse cx='20' cy='8' rx='5' ry='8'/%3E%3Cellipse cx='20' cy='32' rx='5' ry='8'/%3E%3Cellipse cx='8' cy='20' rx='8' ry='5'/%3E%3Cellipse cx='32' cy='20' rx='8' ry='5'/%3E%3Cellipse cx='11.5' cy='11.5' rx='5' ry='8' transform='rotate(-45 11.5 11.5)'/%3E%3Cellipse cx='28.5' cy='28.5' rx='5' ry='8' transform='rotate(-45 28.5 28.5)'/%3E%3Cellipse cx='28.5' cy='11.5' rx='5' ry='8' transform='rotate(45 28.5 11.5)'/%3E%3Cellipse cx='11.5' cy='28.5' rx='5' ry='8' transform='rotate(45 11.5 28.5)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='6' fill='%23f6c445'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-header{position:relative;overflow:hidden;background:var(--band);color:var(--bandink);padding:calc(26px + env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right)) 0 max(5vw,16px,env(safe-area-inset-left))}
+header{position:relative;overflow:hidden;background:var(--bandbg);color:var(--bandink);padding:calc(26px + env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right)) 0 max(5vw,16px,env(safe-area-inset-left))}
+header::before{content:"";position:absolute;left:-10%;top:-60%;width:80%;height:160%;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
 .leaves{position:absolute;right:max(2vw,8px);top:0;width:min(52vw,400px);height:100%;pointer-events:none}
-.leaves g{transform-box:fill-box;transform-origin:center;animation:sway 6s ease-in-out infinite alternate}
-.leaves g:nth-child(2n){animation-duration:7.5s;animation-delay:-2s}.leaves g:nth-child(3n){animation-duration:9s;animation-delay:-4s}
+.leaves>g{transform-box:fill-box;transform-origin:center;animation:sway 6s ease-in-out infinite alternate}
+.leaves>g:nth-child(2n){animation-duration:7.5s;animation-delay:-2s}.leaves>g:nth-child(3n){animation-duration:9s;animation-delay:-4s}
 @keyframes sway{from{transform:rotate(-9deg) translateY(-2px)}to{transform:rotate(9deg) translateY(3px)}}
 .top{position:relative;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:4px}
 h1{font-size:clamp(30px,5.4vw,42px);line-height:1.05;margin:0;font-weight:900;text-wrap:balance;letter-spacing:-.01em}
@@ -59,23 +68,23 @@ textarea{resize:vertical;line-height:1.6}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:40px;border-radius:999px;padding:8px 16px;border:2px solid transparent;background:var(--soft);color:var(--ink);font:700 15px Nunito,sans-serif;cursor:pointer}
 .chip small{opacity:.65;margin-left:6px;font-size:13px}
-.chip[aria-pressed=true]{background:var(--mustard);color:#4a2f27}
+.chip[aria-pressed=true]{background:var(--mustard);color:var(--hiink)}
 .grp{margin-top:22px}
 .sel{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;font:700 16px Nunito,sans-serif;color:var(--ink);background-color:var(--soft);border:2px solid transparent;border-radius:999px;padding:10px 44px 10px 18px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b5603d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:18px}
-.sel.on{background-color:var(--mustard);color:#4a2f27}
+.sel.on{background-color:var(--mustard);color:var(--hiink)}
 .sel:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
 .tools{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
 @media(max-width:600px){.tools{grid-template-columns:minmax(0,1fr)}}
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .mode{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:96px;padding:14px;border-radius:22px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:700 16px Nunito,sans-serif;text-align:left;cursor:pointer;transition:transform .15s}
 .mode svg{width:24px;height:24px;color:var(--blue)}.mode b{font-weight:900}.mode span{font-size:13px;color:var(--mut);font-weight:700;line-height:1.25}
-.mode[aria-pressed=true]{background:var(--mustard);border-color:var(--mustard);color:#4a2f27}.mode[aria-pressed=true] svg,.mode[aria-pressed=true] span{color:#4a2f27}
+.mode[aria-pressed=true]{background:var(--mustard);border-color:var(--mustard);color:var(--hiink)}.mode[aria-pressed=true] svg,.mode[aria-pressed=true] span{color:var(--hiink)}
 .mode:active{transform:scale(.97)}.mode:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>.btn{flex:1 1 140px}
 .act{margin-top:16px}
-.card{position:relative;background:var(--paper);border:2px solid var(--line);border-radius:28px;min-height:280px;padding:32px 26px 28px 66px;background-image:repeating-linear-gradient(to bottom,transparent 0 39px,var(--rule) 39px 41px);background-position:0 70px;box-shadow:0 18px 36px -24px rgba(150,80,50,.55);display:flex;flex-direction:column;justify-content:center;gap:6px;overflow:hidden}
+.card{position:relative;background:var(--paper);border:2px solid var(--line);border-radius:28px;min-height:280px;padding:32px 26px 28px 66px;background-image:repeating-linear-gradient(to bottom,transparent 0 39px,var(--rule) 39px 41px);background-position:0 70px;box-shadow:0 18px 36px -22px var(--shadow);display:flex;flex-direction:column;justify-content:center;gap:6px;overflow:hidden}
 .card::before{content:"";position:absolute;left:46px;top:0;bottom:0;width:2px;background:var(--coral);opacity:.6}
-.card::after{content:"";position:absolute;right:-14px;bottom:-16px;width:96px;height:96px;opacity:.85;pointer-events:none;transform:rotate(-24deg);background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2C30 9 33 22 20 38C7 22 10 9 20 2Z' fill='%23e6b450' fill-opacity='.55'/%3E%3Cpath d='M20 6V36M20 16l6-4M20 22l-6-4M20 27l6-4' stroke='%23c46d4a' stroke-opacity='.45' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+.card::after{content:"";position:absolute;right:-14px;bottom:-16px;width:96px;height:96px;opacity:.85;pointer-events:none;transform:rotate(-24deg);background:no-repeat center/contain var(--deco)}
 .card[data-a]{cursor:pointer}
 .card>*{position:relative;z-index:1}
 .word{font:600 clamp(32px,7vw,48px)/1.1 "Noto Serif",Georgia,serif;overflow-wrap:anywhere}
@@ -88,7 +97,7 @@ textarea{resize:vertical;line-height:1.6}
 .spk{position:absolute;top:12px;right:12px;z-index:2}
 .okt{color:var(--ok);font-weight:800;margin-top:6px}.badt{color:var(--blue);font-weight:800;margin-top:6px}
 .flip{animation:fl .4s cubic-bezier(.3,1.4,.5,1)}@keyframes fl{from{transform:rotateX(65deg) scale(.96);opacity:.2}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.flip,.leaves g{animation:none}}
+@media (prefers-reduced-motion:reduce){.flip,.leaves>g{animation:none}}
 .sbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--mut);font-size:14px;font-weight:700}
 .prog{height:10px;background:var(--soft);border-radius:9px;overflow:hidden;margin-bottom:16px}.prog i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--mustard),var(--pri));transition:width .3s}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
@@ -107,7 +116,7 @@ textarea{resize:vertical;line-height:1.6}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr) 44px;gap:8px;padding:8px 0;border-bottom:2px dashed var(--line);align-items:center}
 .f-ipa{font-family:"Noto Serif",Georgia,serif;color:var(--blue)}
 .fix{grid-column:1/-1;justify-self:start;border:0;background:none;color:var(--blue);font:700 14px Nunito,sans-serif;cursor:pointer;padding:4px 0;text-decoration:underline}
-.ov{position:fixed;inset:0;background:rgba(60,30,20,.45);display:grid;place-items:center;padding:16px;z-index:9}
+.ov{position:fixed;inset:0;background:rgba(40,25,20,.45);display:grid;place-items:center;padding:16px;z-index:9}
 .dlg{background:var(--bg);border-radius:28px;padding:24px;width:min(480px,100%);max-height:100%;overflow:auto}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 20px;border-radius:999px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 32px);z-index:10;font-weight:700;box-shadow:0 10px 30px -10px rgba(0,0,0,.45)}
 #toast .btn{background:transparent;color:var(--bg);border-color:currentColor}
@@ -122,7 +131,7 @@ textarea{resize:vertical;line-height:1.6}
  .leaves{opacity:.6}
 }
 </style></head><body>
-<header><svg class="leaves" viewBox="0 0 320 150" preserveAspectRatio="xMaxYMin meet" aria-hidden="true"><g><path transform="translate(250 46) rotate(14) scale(1.25)" d="M0-22L4-12L12-16L9-5L19-4L11 3L14 10L4 8L1 18H-1L-4 8L-14 10L-11 3L-19-4L-9-5L-12-16L-4-12Z" fill="#e39a77"/><path transform="translate(250 46) rotate(14) scale(1.25)" d="M0-14V22" stroke="#b5603d" stroke-width="1.3" stroke-linecap="round"/></g><g><path transform="translate(170 30) rotate(-30) scale(0.9)" d="M0-20C10-13 13 0 0 18C-13 0-10-13 0-20Z" fill="#e6b450"/><path transform="translate(170 30) rotate(-30) scale(0.9)" d="M0-16V16M0-6l5-4M0 1l-5-4M0 7l5-4" stroke="#b07a22" stroke-width="1.3" fill="none" stroke-linecap="round"/></g><g><path transform="translate(298 108) rotate(40) scale(0.85)" d="M0-20C10-13 13 0 0 18C-13 0-10-13 0-20Z" fill="#d98a8a"/><path transform="translate(298 108) rotate(40) scale(0.85)" d="M0-16V16M0-6l5-4M0 1l-5-4M0 7l5-4" stroke="#a85a5a" stroke-width="1.3" fill="none" stroke-linecap="round"/></g><g><path transform="translate(205 98) rotate(70) scale(0.7)" d="M0-20C10-13 13 0 0 18C-13 0-10-13 0-20Z" fill="#a8bd8f"/><path transform="translate(205 98) rotate(70) scale(0.7)" d="M0-16V16M0-6l5-4M0 1l-5-4M0 7l5-4" stroke="#6a8a55" stroke-width="1.3" fill="none" stroke-linecap="round"/></g><g><path transform="translate(120 72) rotate(-60) scale(0.6)" d="M0-20C10-13 13 0 0 18C-13 0-10-13 0-20Z" fill="#f0b48f"/><path transform="translate(120 72) rotate(-60) scale(0.6)" d="M0-16V16M0-6l5-4M0 1l-5-4M0 7l5-4" stroke="#c46d4a" stroke-width="1.3" fill="none" stroke-linecap="round"/></g></svg><div class="top"><h1>Слова после урока</h1><div class="stats" id="stats"></div></div>
+<header><svg class="leaves" id="deco" viewBox="0 0 320 150" preserveAspectRatio="xMaxYMin meet" aria-hidden="true"></svg><div class="top"><h1>Слова после урока</h1><div class="stats" id="stats"></div></div>
 <nav role="tablist"><button data-tab="review" role="tab">Повторить</button><button data-tab="add" role="tab">Добавить</button><button data-tab="words" role="tab">Мои слова</button></nav></header>
 <main></main>
 <p class="note" id="note">Слова хранятся только на этом устройстве. Иногда сохраняй резервную копию во вкладке «Мои слова».</p>
@@ -247,7 +256,7 @@ function start(list){if(!list.length){toast('В этом наборе пока �
  if(S.mode==='test'&&S.words.length<2){toast('Для теста нужно хотя бы 2 слова — добавь ещё');return}
  const ids=shuffle(list.slice()).slice(0,30).map(w=>w.id);
  const label=S.set.startsWith('l:')?S.set.slice(2):({due:'Повторение на сегодня',hard:'Трудные слова',all:'Все слова'}[S.set]||'Повторение');
- S.sess={q:ids.slice(),n:ids.length,i:0,first:{},ok1:0,miss:[],shown:false,ans:null,good:false,opts:null,mode:S.mode,label,last:Date.now(),ms:0,lessons:{},answers:0,hiddenAt:0};render()}
+ S.sess={q:ids.slice(),n:ids.length,i:0,first:{},ok1:0,miss:[],wrongN:{},got:{},ended:false,shown:false,ans:null,good:false,opts:null,mode:S.mode,label,last:Date.now(),ms:0,lessons:{},answers:0,hiddenAt:0};render()}
 function tick(w){const s=S.sess;if(!s||s.saved||s.hiddenAt)return;const now=Date.now(),d=Math.min(now-s.last,IDLE);s.ms+=d;if(w)s.lessons[w.lesson]=(s.lessons[w.lesson]||0)+d;s.last=now}
 function finish(){const s=S.sess;if(!s||s.saved)return;s.saved=true;if(!s.answers)return;const end=Date.now();
  S.log.push({id:'s'+end.toString(36),end,ms:s.ms,n:Object.keys(s.first).length,ok1:s.ok1,answers:s.answers,complete:s.i>=s.q.length,label:s.label,lessons:s.lessons});saveLog()}
@@ -255,16 +264,22 @@ function grade(good){const s=S.sess,id=s.q[s.i],w=S.words.find(x=>x.id===id);
  if(w){tick(w);s.answers++;const box=good?Math.min((w.box||0)+1,INT.length-1):0;
   putWord({...w,box,due:Date.now()+INT[box]*DAY,ok:(w.ok||0)+(good?1:0),bad:(w.bad||0)+(good?0:1),learnedAt:w.learnedAt||(box>=2?Date.now():0)});
   if(!(id in s.first)){s.first[id]=good;if(good)s.ok1++;else s.miss.push(id)}
-  if(!good)s.q.push(id)}
+  if(good)s.got[id]=true;else{s.wrongN[id]=(s.wrongN[id]||0)+1;s.q.push(id)}}
  s.i++;s.shown=false;s.ans=null;s.opts=null;if(s.i>=s.q.length)finish();render()}
-function sessText(s){const miss=s.miss.map(id=>S.words.find(x=>x.id===id)).filter(Boolean);
- return `Английский — ${s.label}\n${dstr(Date.now())}\nВыучила ${s.n} ${plural(s.n)} за ${durS(s.ms)}\nС первого раза верно: ${s.ok1} из ${s.n}`+(miss.length?`\nОшибалась в: ${miss.map(w=>w.en).join(', ')}`:'')}
+function sessRows(s){const ids=Object.keys(s.first);const rows=ids.map(id=>({w:S.words.find(x=>x.id===id),ok:s.first[id],got:!!s.got[id],n:s.wrongN[id]||0})).filter(r=>r.w);return rows.filter(r=>r.ok).concat(rows.filter(r=>!r.ok))}
+function sessText(s){const o=Object.assign({ipa:true,ru:true},ls.get('ew.listopts',{}));const rows=sessRows(s),seen=rows.length,learned=rows.filter(r=>r.got).length;
+ const line=r=>`${r.ok?'✓':'✗'} ${r.w.en}${o.ipa&&r.w.ipa?' '+r.w.ipa:''}${o.ru&&r.w.ru?' — '+r.w.ru:''}${r.ok?'':r.got?` (ошибок: ${r.n})`:' (пока не запомнила)'}`;
+ const head=s.ended&&seen<s.n?`Повторила ${seen} из ${s.n} слов за ${durS(s.ms)}`:`Выучила ${s.n} ${plural(s.n)} за ${durS(s.ms)}`;
+ return `Английский — ${s.label}\n${dstr(Date.now())}\n${head}\nС первого раза верно: ${s.ok1} из ${seen}${learned<seen?`\nЗапомнила: ${learned} из ${seen}`:''}\n\n${rows.map(line).join('\n')}\n\n✓ — вспомнила сразу, ✗ — были ошибки`}
 async function shareText(text){try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(text);toast('Отчёт скопирован — вставь его в сообщение')}catch(e){toast('Не получилось отправить — скопируй текст вручную')}}
 
 function sessHTML(){const s=S.sess;
  while(s.i<s.q.length&&!S.words.find(x=>x.id===s.q[s.i]))s.i++;
- if(s.i>=s.q.length){finish();return `<div class="card"><div class="pos">${esc(s.label)} · ${s.n} ${plural(s.n)} выучено</div><div class="word">${durS(s.ms)}</div><div class="tr s">С первого раза: ${s.ok1} из ${s.n}. ${s.miss.length?'Слова с ошибками повторялись, пока не получилось.':'Без единой ошибки — умница!'}</div></div><div class="row act"><button class="btn pri" data-a="shareSess">Отправить преподавателю</button><button class="btn" data-a="stop">Готово</button></div>`}
+ if(s.i>=s.q.length||s.ended){finish();const rows=sessRows(s),seen=rows.length,part=s.ended&&s.i<s.q.length;
+  return `<div class="card"><div class="pos">${esc(s.label)} · ${part?`пройдено ${seen} из ${s.n}`:`${s.n} ${plural(s.n)} выучено`}</div><div class="word">${durS(s.ms)}</div><div class="tr s">С первого раза: ${s.ok1} из ${seen}. ${part?'Прогон закончен раньше — в отчёт попадут только пройденные слова.':s.miss.length?'Слова с ошибками повторялись, пока не получилось.':'Без единой ошибки — умница!'}</div></div>
+  <div class="row act"><button class="btn pri" data-a="shareSess">Отправить отчёт преподавателю</button><button class="btn" data-a="stop">Готово</button></div>
+  <div class="lab" style="margin-top:20px">Отчёт</div><div class="rep">${esc(sessText(s))}</div>`}
  const w=S.words.find(x=>x.id===s.q[s.i]);
  const left=s.q.length-s.i;const head=`<div class="sbar"><span>Осталось: ${left} · <b id="tm" class="tm">${clock(s.ms)}</b></span><button class="btn sm" data-a="stop">Закончить</button></div><div class="prog"><i style="width:${Math.round((s.n-Math.min(s.n,new Set(s.q.slice(s.i)).size))/s.n*100)}%"></i></div>`;
  const en=`<div class="word">${esc(w.en)}</div>${w.ipa?`<div class="ipa">${esc(w.ipa)}</div>`:''}`;
@@ -306,8 +321,8 @@ function renderList(){const el=$('#wl');if(!el)return;const q=S.q.toLowerCase();
   return ws.length?`<div class="lh"><h3>${esc(l)}</h3><div class="row" style="flex:none;gap:6px"><button class="btn sm" data-list="${esc(l)}">Список</button><button class="btn sm" data-rep="${esc(l)}">Отчёт</button><button class="btn sm pri" data-learn="${esc(l)}">Учить</button></div></div>${ws.map(rowHTML).join('')}`:''}).join('')||'<p class="mut">Ничего не нашлось.</p>'}
 const soundCheck=`<div class="lh"><h3>Проверка звука</h3></div><p class="mut sm" style="margin:0 0 10px">Если слова не озвучиваются, проверь по отдельности запись из словаря и голос айфона.</p><div class="row"><button class="btn" data-a="sndrec">Запись из словаря</button><button class="btn" data-a="sndvoice">Голос айфона</button></div><div class="rep" id="snd" style="margin-top:10px" hidden></div>`;
 const backup=soundCheck+`<div class="lh"><h3>Все слова</h3><button class="btn sm" data-list="*">Отправить список</button></div><div class="lh"><h3>Резервная копия</h3></div><p class="mut sm" style="margin:0 0 10px">Слова хранятся только на этом телефоне. Сохрани копию в «Файлы», чтобы не потерять их или перенести на другое устройство.</p><div class="row"><button class="btn" data-a="export">Сохранить копию</button><label class="btn" style="text-align:center;cursor:pointer;flex:1 1 140px">Загрузить копию<input type="file" id="imp" accept=".json,application/json" hidden></label></div>`;
-function wordsHTML(){if(!S.words.length)return emptyHTML()+backup;const ls=lessons();if(S.lf&&!ls.some(([l])=>l===S.lf))S.lf='';
- return `<div class="tools"><input id="q" type="search" placeholder="Поиск по слову или переводу" value="${esc(S.q)}" aria-label="Поиск">${ls.length>1?`<select id="wsel" class="sel${S.lf?' on':''}" aria-label="Урок"><option value="">Все уроки (${ls.length})</option>${ls.map(([l,c])=>`<option value="${esc(l)}" ${l===S.lf?'selected':''}>${esc(l)} — ${c}</option>`).join('')}</select>`:''}</div><div id="wl"></div>`+backup}
+function wordsHTML(){if(!S.words.length)return emptyHTML()+seasonHTML()+backup;const ls=lessons();if(S.lf&&!ls.some(([l])=>l===S.lf))S.lf='';
+ return `<div class="tools"><input id="q" type="search" placeholder="Поиск по слову или переводу" value="${esc(S.q)}" aria-label="Поиск">${ls.length>1?`<select id="wsel" class="sel${S.lf?' on':''}" aria-label="Урок"><option value="">Все уроки (${ls.length})</option>${ls.map(([l,c])=>`<option value="${esc(l)}" ${l===S.lf?'selected':''}>${esc(l)} — ${c}</option>`).join('')}</select>`:''}</div><div id="wl"></div>`+seasonHTML()+backup}
 function exportWords(){const name='slova-'+new Date().toISOString().slice(0,10)+'.json';const blob=new Blob([JSON.stringify({app:'slova-posle-uroka',v:2,words:S.words,log:S.log})],{type:'application/json'});
  try{const file=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Слова после урока'}).catch(()=>{});return}}catch(e){}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
@@ -375,13 +390,14 @@ function edit(id){const w=S.words.find(x=>x.id===id);if(!w)return;const ov=docum
  f.addEventListener('submit',e=>{e.preventDefault();if(!f.en.value.trim())return;const ne=f.en.value.trim();putWord({...w,audio:f.dataset.en===ne?f.dataset.audio:(ne===w.en?w.audio||'':''),en:ne,ipa:f.ipa.value.trim(),ru:f.ru.value.trim(),lesson:f.lesson.value.trim()||w.lesson});ov.remove();render()});
  f.en.focus()}
 
-document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-a],[data-say],[data-edit],[data-del],[data-opt],[data-dx],[data-fix],[data-set],[data-mode],[data-dir],[data-acc],[data-learn],[data-rep],[data-list]');if(!t||t.closest('.ov'))return;const d=t.dataset,s=S.sess;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-a],[data-say],[data-edit],[data-del],[data-opt],[data-dx],[data-fix],[data-set],[data-mode],[data-dir],[data-acc],[data-learn],[data-rep],[data-list],[data-ssn]');if(!t||t.closest('.ov'))return;const d=t.dataset,s=S.sess;
  if(d.tab){S.tab=d.tab;render();return}
  if(d.say){const w=S.words.find(x=>x.id===d.say);if(w)say(w);return}
  if(d.set){S.set=d.set;savePrefs();render();return}
  if(d.mode){S.mode=d.mode;savePrefs();render();return}
  if(d.dir){S.dir=d.dir;savePrefs();render();return}
  if(d.acc){S.accent=d.acc;savePrefs();render();return}
+ if(d.ssn){ls.set('ew.season',d.ssn);applySeason();render();return}
  if(d.rep){openReport(d.rep);return}
  if(d.list){openList(d.list==='*'?null:d.list);return}
  if(d.learn){S.set='l:'+d.learn;S.tab='review';savePrefs();render();return}
@@ -397,7 +413,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data
   case 'clear':S.draft=[];ls.set('ew.draft',[]);render();break;
   case 'goadd':S.tab='add';render();break;
   case 'start':start(pick(S.set));break;
-  case 'stop':if(s&&s.i<s.q.length)tick(S.words.find(x=>x.id===s.q[s.i]));finish();S.sess=null;render();break;
+  case 'stop':if(s&&!s.ended&&s.i<s.q.length&&s.answers>0){tick(S.words.find(x=>x.id===s.q[s.i]));s.ended=true;finish();render();break}
+   if(s&&s.i<s.q.length&&!s.ended)tick(S.words.find(x=>x.id===s.q[s.i]));finish();S.sess=null;render();break;
   case 'shareSess':if(s)shareText(sessText(s));break;
   case 'again':{const ids=s.wrong;start(S.words.filter(w=>ids.includes(w.id)));break}
   case 'flip':if(s&&!s.shown){s.shown=true;render()}break;
@@ -417,6 +434,29 @@ document.addEventListener('keydown',e=>{const s=S.sess;if(!s||S.tab!=='review'||
  else if(s.mode==='test'&&s.ans==null&&/^[1-4]$/.test(e.key)){const b=document.querySelectorAll('[data-opt]')[+e.key-1];if(b)b.click()}
  if(s.ans!=null&&e.key==='Enter'&&e.target.dataset.a!=='next'){e.preventDefault();grade(s.good)}});
 
+const SEASONS={autumn:'Осень',winter:'Зима',spring:'Весна',summer:'Лето'};
+const autoSeason=()=>{const m=new Date().getMonth();return m<2||m===11?'winter':m<5?'spring':m<8?'summer':'autumn'};
+const curSeason=()=>{const s=ls.get('ew.season','auto');return SEASONS[s]?s:autoSeason()};
+const dg=(x,y,s,r,inner)=>`<g><g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${inner}</g></g>`;
+const LEAF=(c,v)=>`<path d="M0-20C10-13 13 0 0 18C-13 0-10-13 0-20Z" fill="${c}"/><path d="M0-16V16M0-6l5-4M0 1l-5-4M0 7l5-4" stroke="${v}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+const MAPLE=`<path d="M0-22L4-12L12-16L9-5L19-4L11 3L14 10L4 8L1 18H-1L-4 8L-14 10L-11 3L-19-4L-9-5L-12-16L-4-12Z" fill="#e8885a"/><path d="M0-14V22" stroke="#a5482a" stroke-width="1.3" stroke-linecap="round"/>`;
+const ACORN=`<ellipse cx="0" cy="5" rx="8" ry="10" fill="#d0955a"/><ellipse cx="-2.5" cy="2" rx="2" ry="4" fill="#e9b680"/><path d="M-10-3Q0-15 10-3Z" fill="#8a5a35"/><path d="M0-10v-5" stroke="#8a5a35" stroke-width="2.5" stroke-linecap="round"/>`;
+const FLAKE=c=>`<g stroke="${c}" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M0-18V18M-15.6-9L15.6 9M-15.6 9L15.6-9"/><path d="M-5-14l5 4 5-4M-5 14l5-4 5 4M-15-3l5 0-2-5M15-3l-5 0 2-5M-15 3l5 0-2 5M15 3l-5 0 2 5"/></g>`;
+const BLOSSOM=(c,m)=>[0,72,144,216,288].map(a=>`<circle cx="${(9*Math.sin(a*Math.PI/180)).toFixed(1)}" cy="${(-9*Math.cos(a*Math.PI/180)).toFixed(1)}" r="7.5" fill="${c}"/>`).join('')+`<circle r="4.5" fill="${m}"/>`;
+const DAISY=[0,45,90,135].map(a=>`<ellipse rx="4.5" ry="17" fill="#fff" stroke="#f3d28e" stroke-width=".8" transform="rotate(${a})"/>`).join('')+`<circle r="6" fill="#f6c445"/>`;
+const SUN=`<g stroke="#f6b53f" stroke-width="3" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<path d="M0-22v-7" transform="rotate(${a})"/>`).join('')}</g><circle r="16" fill="#ffd36b"/><circle cx="-5" cy="-4" r="1.8" fill="#b77a2a"/><circle cx="5" cy="-4" r="1.8" fill="#b77a2a"/><path d="M-5 4q5 5 10 0" stroke="#b77a2a" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+const SNOW=[[140,20],[190,70],[230,120],[285,30],[150,110],[315,75],[110,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#fff" opacity=".8"/>`).join('');
+const DECOS={
+ autumn:dg(250,46,1.25,14,MAPLE)+dg(170,30,.9,-30,LEAF('#f2b84f','#b07a22'))+dg(298,108,.85,40,LEAF('#dc8a76','#a85a5a'))+dg(207,102,.95,15,ACORN)+dg(118,72,.6,-60,LEAF('#f0a46f','#c95f2c')),
+ winter:SNOW+dg(252,52,1.45,0,FLAKE('#ffffff'))+dg(168,32,.75,20,FLAKE('#8fa3dc'))+dg(300,112,.85,10,FLAKE('#ffffff'))+dg(205,108,.55,30,FLAKE('#a9b8ea'))+dg(122,78,.5,0,FLAKE('#ffffff')),
+ spring:dg(252,50,1.35,10,BLOSSOM('#fff4f7','#f2c65a'))+dg(170,32,.8,-20,BLOSSOM('#f7a8bf','#fff1c9'))+dg(300,112,.85,25,BLOSSOM('#ffffff','#f7a8bf'))+dg(208,106,.6,0,BLOSSOM('#f4b9cb','#f2c65a'))+dg(122,76,.9,-40,LEAF('#a9cf8f','#6f9a58')),
+ summer:dg(256,48,1.25,0,SUN)+dg(170,34,.75,20,DAISY)+dg(302,112,.7,10,DAISY)+dg(210,108,.55,0,DAISY)+dg(122,74,.8,-30,LEAF('#9fd28a','#5f9a4a'))};
+const BANDC={autumn:['#f8c993','#61361f'],winter:['#e2eafa','#2c3866'],spring:['#fde2ea','#5e3147'],summer:['#fff0bf','#275855']};
+function applySeason(){const s=curSeason();document.documentElement.setAttribute('data-season',s);const d=$('#deco');if(d)d.innerHTML=DECOS[s];
+ const m=document.querySelector('meta[name=theme-color]');const dark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;if(m)m.setAttribute('content',BANDC[s][dark?1:0])}
+function seasonHTML(){const cur=ls.get('ew.season','auto');return `<div class="lh"><h3>Оформление</h3></div><div class="chips">${[['auto','Авто · '+SEASONS[autoSeason()].toLowerCase()],...Object.entries(SEASONS)].map(([k,l])=>`<button class="chip" data-ssn="${k}" aria-pressed="${cur===k}">${esc(l)}</button>`).join('')}</div><p class="mut sm" style="margin:10px 0 0">В режиме «Авто» оформление меняется само: зима с декабря, весна с марта, лето с июня, осень с сентября.</p>`}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)applySeason()});
+applySeason();
 render();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 setTimeout(fillAudio,1500);window.addEventListener('online',()=>fillAudio());
